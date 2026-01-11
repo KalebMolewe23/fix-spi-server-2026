@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+.nav-link {
+    @apply text-gray-700 text-sm font-medium hover:text-emerald-500 transition relative;
+}
+
+.nav-active {
+    @apply text-emerald-500 font-semibold;
+}
+
+.nav-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background-color: #10b981; /* emerald */
+    border-radius: 9999px;
+}
+
+.mobile-link {
+    @apply block px-6 py-4 text-gray-700 font-medium hover:bg-gray-50;
+}
+
+.link-underline {
+    position: relative;
+}
+.link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s ease;
+}
+.link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+.fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all .6s ease-out;
+}
+.fade-up.show {
+    opacity: 1;
+    transform: translateY(0);
+}
